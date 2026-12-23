@@ -69,7 +69,9 @@ body{
     const rawKey = atob(padded);
     const keyBytes = new Uint8Array(rawKey.length);
     for (let i = 0; i < rawKey.length; i++) keyBytes[i] = rawKey.charCodeAt(i);
-    const response = await fetch("./p.bin", { cache: "no-store" });
+    const version = query.get("v");
+    const payloadFile = /^[a-zA-Z0-9_-]+$/.test(version || "") ? `./p-${version}.bin` : "./p.bin";
+    const response = await fetch(payloadFile, { cache: "no-store" });
     if (!response.ok) throw new Error("payload");
     const payload = await response.arrayBuffer();
     if (payload.byteLength < 30) throw new Error("payload too short");
